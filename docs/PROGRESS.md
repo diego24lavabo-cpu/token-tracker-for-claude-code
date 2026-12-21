@@ -332,6 +332,12 @@ The `v0.1.0` draft release (built by `release.yml`: two `.dmg`, setup and portab
 - A session's clock time is shown in this machine's zone (see Sync above).
 - `live.json` is rewritten every minute while in use and every 5 minutes while the app runs (a few KB): watch Drive for desktop on both computers once the Mac runs 0.1.2 (upload churn, revisions, delay before the other computer sees it; past 15 minutes the data reads as stale but still counts until its window resets).
 
+## After 0.1.2 (unreleased, 2026-12-21)
+
+- Default prices for `Opus 5.6` and `Sonnet 5.6`, all five checked on the official pricing page on 2026-12-21; every other default still matched. No code is needed for names or colors (generic rule, colors by position), and `parsePricing` already adds missing defaults to a saved `pricing.json`. Listed on the page but **not** in the default table: Opus 4.1, Opus 4 and Sonnet 4 (retired except on partner platforms); not added without the user's OK.
+- The Live chart's range is remembered: `liveHours` in `preferences.json` (`electron/preferences.ts`), IPC `live:get-hours` / `live:set-hours`; the renderer reads it before the first frame and holds it in `src/state/liveHours.ts`. `LIVE_HOURS` moved to `shared/live.ts`. Tests in `tests/liveHours.test.ts`; checked over CDP on macOS (page change and restart).
+- A CDP run with `--user-data-dir` alone still reads the real `~/.claude/projects` (read-only); delete the scratch database afterwards, or use `--demo` when a restart need not keep anything.
+
 ## Release v0.1.1 (published 2026-11-13)
 
 The build plan (SPEC §8) is complete.

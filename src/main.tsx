@@ -8,6 +8,7 @@ import type { LanguageInfo } from '../shared/language';
 import { App } from './App';
 import { applyLanguage } from './state/language';
 import { LanguageProvider } from './state/LanguageProvider';
+import { loadLiveHours } from './state/liveHours';
 
 const root = document.getElementById('root');
 if (!root) throw new Error('Missing #root element');
@@ -21,6 +22,7 @@ async function start(element: HTMLElement): Promise<void> {
     console.error('Could not read the language, using English', error);
   }
   applyLanguage(language);
+  await loadLiveHours(window.api);
 
   createRoot(element).render(
     <StrictMode>

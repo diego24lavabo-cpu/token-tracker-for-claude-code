@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Default prices for Claude Opus 5.6 ($4 input / $20 output per million tokens) and Claude Sonnet 5.6 ($2 / $10). An existing `pricing.json` gets them too, and the prices you edited stay as they are. Usage already recorded with these models is priced as well.
+
+### Changed
+
+- The default prices were checked against Anthropic's price list on 2026-12-21 (the other models are unchanged). A saved `pricing.json` keeps its own "Last checked" date.
+
+### Fixed
+
+- Live page: the chart's range (1 h, 3 h or 6 h) no longer goes back to 3 h when you open another page. The last one selected is remembered, across restarts too.
+
 ## [0.1.2] - 2026-11-15
 
 The builds are not code-signed yet: see the README for how to open them the first time on macOS and Windows.

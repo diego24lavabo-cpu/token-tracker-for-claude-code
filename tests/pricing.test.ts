@@ -100,6 +100,8 @@ describe('default prices', () => {
     const ids = [
       'claude-fable-5-2',
       'claude-mythos-5-2',
+      'claude-opus-5-6',
+      'claude-sonnet-5-6',
       'claude-opus-5-5',
       'claude-sonnet-5-5',
       'claude-haiku-5-5',
@@ -118,6 +120,51 @@ describe('default prices', () => {
       cacheWrite1h: 6,
       cacheRead: 0.3,
     });
+  });
+});
+
+describe('Opus 5.6 and Sonnet 5.6', () => {
+  const opus = { input: 4, output: 20, cacheWrite: 5, cacheWrite1h: 8, cacheRead: 0.2 };
+  const sonnet = { input: 2, output: 10, cacheWrite: 2.5, cacheWrite1h: 4, cacheRead: 0.1 };
+
+  it('have their default prices', () => {
+    expect(DEFAULT_PRICING.models['Opus 5.6']).toEqual(opus);
+    expect(DEFAULT_PRICING.models['Sonnet 5.6']).toEqual(sonnet);
+  });
+
+  it('price usage recorded under their ids', () => {
+    const tokens = {
+      input: MILLION,
+      output: MILLION,
+      cacheWrite: 2 * MILLION,
+      cacheWrite1h: MILLION,
+      cacheRead: MILLION,
+    };
+    const cost = (id: string) => costOf(DEFAULT_PRICING, modelDisplayName(id), tokens);
+    expect(modelDisplayName('claude-opus-5-6')).toBe('Opus 5.6');
+    expect(modelDisplayName('claude-sonnet-5-6')).toBe('Sonnet 5.6');
+    expect(cost('claude-opus-5-6')).toBeCloseTo(4 + 20 + 5 + 8 + 0.2, 10);
+    expect(cost('claude-sonnet-5-6')).toBeCloseTo(2 + 10 + 2.5 + 4 + 0.1, 10);
+  });
+
+  it('reach an install with a saved file, without touching its edited prices', () => {
+    const folder = tempDir();
+    // A file saved by 0.1.2: no 5.6 models, one edited price.
+    const models = { ...DEFAULT_PRICING.models };
+    delete models['Opus 5.6'];
+    delete models['Sonnet 5.6'];
+    const edited = { input: 9, output: 9, cacheWrite: 9, cacheWrite1h: 9, cacheRead: 9 };
+    savePricing(folder, { lastChecked: '2026-11-13', models: { ...models, 'Opus 5.5': edited } });
+    const loaded = loadPricing(folder);
+    expect(loaded.models['Opus 5.6']).toEqual(opus);
+    expect(loaded.models['Sonnet 5.6']).toEqual(sonnet);
+    expect(loaded.models['Opus 5.5']).toEqual(edited);
+    expect(loaded.lastChecked).toBe('2026-11-13');
+  });
+
+  it('keep the prices a user typed in before the app had them', () => {
+    const own = { input: 1, output: 2, cacheWrite: 3, cacheWrite1h: 4, cacheRead: 0.5 };
+    expect(parsePricing({ models: { 'Opus 5.6': own } }).models['Opus 5.6']).toEqual(own);
   });
 });
 

@@ -58,6 +58,7 @@ import {
   type LiveFileWindow,
   type LiveMinuteRow,
 } from './liveFormat';
+import { isLiveHours, LIVE_HOURS } from '../shared/live';
 import { costOf } from './pricing';
 import { isModelRow, type ModelRow } from './syncFormat';
 
@@ -67,7 +68,6 @@ export const MINUTE_MS = 60_000;
 export const BURN_MINUTES = 15;
 /** A project is in use when it had a response in the last 5 minutes. */
 export const ACTIVE_MINUTES = 5;
-export const LIVE_HOURS: readonly LiveHours[] = [1, 3, 6];
 /** The chart shows at most this many series; past it, the smaller projects are merged. */
 export const LIVE_SERIES = 6;
 
@@ -943,10 +943,10 @@ export function rememberCombinedWindows(
 // ── The page ──────────────────────────────────────────────────────────────────
 
 export function parseLiveHours(value: unknown): LiveHours {
-  if (!LIVE_HOURS.includes(value as LiveHours)) {
+  if (!isLiveHours(value)) {
     throw new InvalidRequestError(`hours must be one of ${LIVE_HOURS.join(', ')}`);
   }
-  return value as LiveHours;
+  return value;
 }
 
 function emptyBurn(): LiveBurn {

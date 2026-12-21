@@ -160,15 +160,15 @@ describe('language setting', () => {
 
   it('is kept in preferences.json, which never breaks the app', () => {
     const folder = tempDir();
-    expect(readPreferences(folder)).toEqual({ language: 'system' });
+    expect(readPreferences(folder)).toEqual({ language: 'system', liveHours: 3 });
     writePreferences(folder, { language: 'fr' });
-    expect(readPreferences(folder)).toEqual({ language: 'fr' });
+    expect(readPreferences(folder)).toEqual({ language: 'fr', liveHours: 3 });
     expect(fs.readdirSync(folder)).toEqual([PREFERENCES_FILE]);
 
     const file = path.join(folder, PREFERENCES_FILE);
     fs.writeFileSync(file, '{"language":"de"}');
-    expect(readPreferences(folder)).toEqual({ language: 'system' });
+    expect(readPreferences(folder)).toEqual({ language: 'system', liveHours: 3 });
     fs.writeFileSync(file, 'not json');
-    expect(readPreferences(folder)).toEqual({ language: 'system' });
+    expect(readPreferences(folder)).toEqual({ language: 'system', liveHours: 3 });
   });
 });

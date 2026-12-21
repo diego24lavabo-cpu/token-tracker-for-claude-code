@@ -17,6 +17,8 @@ const api: Api = {
   getLive: (machineIds, hours) => ipcRenderer.invoke(IPC.getLive, machineIds, hours),
   calibrateLive: (percent) => ipcRenderer.invoke(IPC.calibrateLive, percent),
   setLiveReference: (choice) => ipcRenderer.invoke(IPC.setLiveReference, choice),
+  getLiveHours: () => ipcRenderer.invoke(IPC.getLiveHours),
+  setLiveHours: (hours) => ipcRenderer.invoke(IPC.setLiveHours, hours),
   getProjects: (filters) => ipcRenderer.invoke(IPC.getProjects, filters),
   getProjectDetail: (project, filters, folder) =>
     ipcRenderer.invoke(IPC.getProjectDetail, project, filters, folder === true),

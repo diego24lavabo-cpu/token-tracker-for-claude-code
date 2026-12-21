@@ -32,6 +32,7 @@ import type {
   DeleteMachineResult,
   ExportResult,
   Live,
+  LiveHours,
   LogFolder,
   Machine,
   MachinesDetail,
@@ -495,6 +496,17 @@ function changeLanguage(input: unknown): LanguageInfo {
   return languageInfo;
 }
 
+/** Like the language: a preference of the app, kept in demo mode and without a database. */
+function changeLiveHours(input: unknown): void {
+  const liveHours = parseLiveHours(input);
+  try {
+    writePreferences(app.getPath('userData'), { liveHours });
+  } catch (error) {
+    // The page still keeps it until the app quits.
+    console.error(`[settings] Could not save the Live range: ${errorText(error)}`);
+  }
+}
+
 function requireDatabase(): UsageDatabase {
   if (!database) throw new Error('The usage database is not available');
   return database;
@@ -899,6 +911,9 @@ function registerIpc(): void {
 
   handle<LanguageInfo>(IPC.getLanguage, () => languageInfo ?? applyLanguage('system'));
   handle<LanguageInfo>(IPC.setLanguage, (_event, setting) => changeLanguage(setting));
+
+  handle<LiveHours>(IPC.getLiveHours, () => readPreferences(app.getPath('userData')).liveHours);
+  handle<void>(IPC.setLiveHours, (_event, hours) => changeLiveHours(hours));
 
   handle<Machine[]>(IPC.getMachines, () => database?.listMachines() ?? []);
 

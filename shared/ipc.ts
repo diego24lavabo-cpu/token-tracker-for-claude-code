@@ -8,6 +8,8 @@ export const IPC = {
   getLive: 'usage:live',
   calibrateLive: 'live:calibrate',
   setLiveReference: 'live:set-reference',
+  getLiveHours: 'live:get-hours',
+  setLiveHours: 'live:set-hours',
   getProjects: 'usage:projects',
   getProjectDetail: 'usage:project-detail',
   getModels: 'usage:models',

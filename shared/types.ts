@@ -1161,6 +1161,10 @@ export interface Api {
   calibrateLive(percent: number): Promise<CalibrateResult>;
   /** Picks what the estimates take as 100% when Claude's own % is not current. */
   setLiveReference(choice: LiveReferenceChoice): Promise<void>;
+  /** The Live chart's range as last selected, 3 hours before any selection. */
+  getLiveHours(): Promise<LiveHours>;
+  /** Remembers the Live chart's range, across restarts too. */
+  setLiveHours(hours: LiveHours): Promise<void>;
   getProjects(filters: Filters): Promise<Projects>;
   /** With `folder`, the whole container folder `project` (every subfolder and its top). */
   getProjectDetail(project: string, filters: Filters, folder?: boolean): Promise<ProjectDetail>;

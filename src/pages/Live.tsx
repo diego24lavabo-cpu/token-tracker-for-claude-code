@@ -1,6 +1,7 @@
 import { FolderSearch } from 'lucide-react';
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
+import { LIVE_HOURS } from '../../shared/live';
 import { LIVE_MIN_VERSION } from '../../shared/sync';
 import type {
   Live as LiveData,
@@ -39,10 +40,10 @@ import { seriesColor } from '../lib/chart';
 import { liveSeriesLabel } from '../lib/live';
 import { useAppData } from '../state/appData';
 import { ALL_MACHINES, useFilters } from '../state/filters';
+import { selectedLiveHours, selectLiveHours } from '../state/liveHours';
 
 const NO_VALUE = '—';
 const t = strings.live;
-const HOURS: readonly LiveHours[] = [1, 3, 6];
 /** The page asks again every minute, so the chart's minutes keep moving without new logs. */
 const REFRESH_MS = 60_000;
 /** How long a message stays under the calibration form. */
@@ -51,7 +52,11 @@ const STATUS_MS = 8_000;
 export function Live() {
   const { machineId } = useFilters();
   const { info } = useAppData();
-  const [hours, setHours] = useState<LiveHours>(3);
+  const [hours, setHours] = useState<LiveHours>(selectedLiveHours);
+  const changeHours = (value: LiveHours) => {
+    setHours(value);
+    selectLiveHours(window.api, value);
+  };
   // Bumped to ask again: every minute, and just after the running window resets.
   const [refresh, setRefresh] = useState(0);
   const fetchLive = useCallback(
@@ -120,7 +125,12 @@ export function Live() {
         />
       )}
       <div className="live-layout">
-        <ChartCard data={data} hours={hours} onHours={setHours} current={running?.window ?? null} />
+        <ChartCard
+          data={data}
+          hours={hours}
+          onHours={changeHours}
+          current={running?.window ?? null}
+        />
         <div className="live-side">
           <ActiveCard data={data} />
           {data && <ReferenceCard info={data.reference} demo={info?.demo ?? false} />}
@@ -433,7 +443,7 @@ function ChartCard({
   onHours: (hours: LiveHours) => void;
   current: LiveWindow | null;
 }) {
-  const options: SegmentedOption<`${LiveHours}`>[] = HOURS.map((value) => ({
+  const options: SegmentedOption<`${LiveHours}`>[] = LIVE_HOURS.map((value) => ({
     value: `${value}`,
     label: t.chart.ranges[`${value}`],
   }));

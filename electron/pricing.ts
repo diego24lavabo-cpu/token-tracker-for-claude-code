@@ -31,7 +31,7 @@ function prices(input: number, output: number, cacheRead = input * CACHE_READ_RA
 
 /**
  * Default prices in US dollars per million tokens: Anthropic's first-party API, standard
- * speed, checked on 2026-11-13 at https://platform.claude.com/docs/en/about-claude/pricing.
+ * speed, checked on 2026-12-21 at https://platform.claude.com/docs/en/about-claude/pricing.
  *
  * Not modelled: Haiku 5.5 requests whose prompt (cache reads and writes included) is over
  * 100K tokens cost 5 times more on every token type; fast mode (`usage.speed: "fast"`)
@@ -39,7 +39,7 @@ function prices(input: number, output: number, cacheRead = input * CACHE_READ_RA
  * web searches cost $10 per 1,000. Cloud platforms set their own prices.
  */
 export const DEFAULT_PRICING: Pricing = {
-  lastChecked: '2026-11-13',
+  lastChecked: '2026-12-21',
   models: {
     'Fable 5.2': prices(8, 40, 0.2),
     'Mythos 5.2': prices(8, 40, 0.2),
@@ -47,12 +47,14 @@ export const DEFAULT_PRICING: Pricing = {
     'Mythos 5.1': prices(10, 50, 0.25),
     'Fable 5': prices(10, 50, 1),
     'Mythos 5': prices(10, 50, 1),
+    'Opus 5.6': prices(4, 20, 0.2),
     'Opus 5.5': prices(4, 20, 0.2),
     'Opus 5': prices(5, 25),
     'Opus 4.8': prices(5, 25),
     'Opus 4.7': prices(5, 25),
     'Opus 4.6': prices(5, 25),
     'Opus 4.5': prices(5, 25),
+    'Sonnet 5.6': prices(2, 10, 0.1),
     'Sonnet 5.5': prices(2, 10, 0.1),
     'Sonnet 5': prices(2, 10),
     'Sonnet 4.6': prices(3, 15),
