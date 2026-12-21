@@ -20,7 +20,7 @@ Status of the build plan in [SPEC.md](SPEC.md) §8. Read this first when resumin
 | 11. Packaging, release, demo   | `577d554` + `37fd22d` | `.dmg` + `.exe` config, icons, `release.yml`, demo mode, README screenshots   |
 | 12. Windows testing and fixes  | see `git log`         | Setup + portable `.exe` checked by hand, portable login and sync write fixes  |
 
-CI (lint, typecheck, tests on macOS and Windows): check the run of the Live stage 5 commit (see `gh run list`). **v0.1.1 is published** (tag on `3dbdd53`, built by `release.yml`); v0.1.0 was never published, its draft and tag are deleted.
+CI (lint, typecheck, tests on macOS and Windows): see `gh run list`. **v0.1.1 and v0.1.2 are published**; v0.1.0 was never published, its draft and tag are deleted. **v0.1.3** is prepared (see "Release v0.1.3" below).
 
 ## Decisions and deviations from the spec
 
@@ -332,7 +332,11 @@ The `v0.1.0` draft release (built by `release.yml`: two `.dmg`, setup and portab
 - A session's clock time is shown in this machine's zone (see Sync above).
 - `live.json` is rewritten every minute while in use and every 5 minutes while the app runs (a few KB): watch Drive for desktop on both computers once the Mac runs 0.1.2 (upload churn, revisions, delay before the other computer sees it; past 15 minutes the data reads as stale but still counts until its window resets).
 
-## After 0.1.2 (unreleased, 2026-12-21)
+## Release v0.1.3 (2026-12-21)
+
+CHANGELOG section `## [0.1.3] - 2026-12-21`, `package.json` and the lockfile at 0.1.3, tag `v0.1.3` once CI is green; `release.yml` builds a draft (both `.dmg`, both `.exe`, `SHA256SUMS.txt`), which the user publishes. The user checked both changes below: they work.
+
+## Changes in 0.1.3
 
 - Default prices for `Opus 5.6` and `Sonnet 5.6`, all five checked on the official pricing page on 2026-12-21; every other default still matched. No code is needed for names or colors (generic rule, colors by position), and `parsePricing` already adds missing defaults to a saved `pricing.json`. Listed on the page but **not** in the default table: Opus 4.1, Opus 4 and Sonnet 4 (retired except on partner platforms); not added without the user's OK.
 - The Live chart's range is remembered: `liveHours` in `preferences.json` (`electron/preferences.ts`), IPC `live:get-hours` / `live:set-hours`; the renderer reads it before the first frame and holds it in `src/state/liveHours.ts`. `LIVE_HOURS` moved to `shared/live.ts`. Tests in `tests/liveHours.test.ts`; checked over CDP on macOS (page change and restart).
@@ -347,9 +351,9 @@ The build plan (SPEC §8) is complete.
 - Checked on the release files: the setup `.exe` updates an installed 0.1.0 in place (uninstall entry and `.exe` say 0.1.1; data, settings and the launch-at-login entry kept; the app started after a restart). The downloaded portable `.exe` (SHA-256 matches `SHA256SUMS.txt`), run with a scratch `--user-data-dir` over CDP, registers itself (`Downloads\Token-Tracker-0.1.1-win-x64-portable.exe`) and reads the switch back as on; the installed app's entry was put back afterwards.
 - Next releases: add a `## [x.y.z]` section, bump the version, tag `vx.y.z`; re-run a macOS job when GitHub cancels it for lack of a runner.
 
-## Release v0.1.2 (tagged 2026-11-15)
+## Release v0.1.2 (published 2026-11-15)
 
-CHANGELOG section `## [0.1.2] - 2026-11-15` (with the unsigned-builds line, like 0.1.1), tag `v0.1.2`, draft built by `release.yml`; the user publishes it. The first `v0.1.2` push (on `8a033d8`) failed in its Test step, and so did CI on `main`: `tests/demo.test.ts` "shares the second computer's live data…" depended on the time of day (the ordinary demo sessions end at today 15:00 UTC or now, a few hours before `liveAt`, so after ~15:00 UTC they started a window that reset 37 minutes before `liveAt`; the app was right). Fixed with `generateDemoWorld({ endDay })`, which the test sets to two days before `liveAt`; the tag was moved to the fix (`865d44a`). The second run was green: the draft has both `.dmg`, both `.exe` and `SHA256SUMS.txt`, notes from the CHANGELOG section, waiting for the user to publish. Contents:
+CHANGELOG section `## [0.1.2] - 2026-11-15` (with the unsigned-builds line, like 0.1.1), tag `v0.1.2`, draft built by `release.yml`; the user publishes it. The first `v0.1.2` push (on `8a033d8`) failed in its Test step, and so did CI on `main`: `tests/demo.test.ts` "shares the second computer's live data…" depended on the time of day (the ordinary demo sessions end at today 15:00 UTC or now, a few hours before `liveAt`, so after ~15:00 UTC they started a window that reset 37 minutes before `liveAt`; the app was right). Fixed with `generateDemoWorld({ endDay })`, which the test sets to two days before `liveAt`; the tag was moved to the fix (`865d44a`). The second run was green: the draft has both `.dmg`, both `.exe` and `SHA256SUMS.txt`, notes from the CHANGELOG section; the user published it the same day. Contents:
 
 - Default prices verified on 2026-11-13 (unchanged) and new defaults for Opus 4.5 and Sonnet 4.5 (`ebf50fb`).
 - The Overview's "Estimated cost" card has a tooltip (`overview.kpi.costTitle`), and the README's cost paragraph a line: "Estimate at standard API prices. Not included: fast mode, US-only inference, web searches, Haiku long-prompt pricing."

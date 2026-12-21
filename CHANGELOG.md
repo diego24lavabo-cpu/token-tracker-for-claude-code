@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-21
+
+The builds are not code-signed yet: see the README for how to open them the first time on macOS and Windows.
+
 ### Added
 
 - Default prices for Claude Opus 5.6 ($4 input / $20 output per million tokens) and Claude Sonnet 5.6 ($2 / $10). An existing `pricing.json` gets them too, and the prices you edited stay as they are. Usage already recorded with these models is priced as well.
@@ -83,6 +87,7 @@ Built and tested, but never published (replaced by 0.1.1). The builds are not co
 - "No logs found" state with a folder picker.
 - Repository files: license, contribution guide, security policy, issue and pull request templates, CI workflow.
 
-[Unreleased]: https://github.com/diego24lavabo-cpu/token-tracker-for-claude-code/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/diego24lavabo-cpu/token-tracker-for-claude-code/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/diego24lavabo-cpu/token-tracker-for-claude-code/releases/tag/v0.1.3
 [0.1.2]: https://github.com/diego24lavabo-cpu/token-tracker-for-claude-code/releases/tag/v0.1.2
 [0.1.1]: https://github.com/diego24lavabo-cpu/token-tracker-for-claude-code/releases/tag/v0.1.1
